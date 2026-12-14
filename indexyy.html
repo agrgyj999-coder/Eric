@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منوی کافه اریک</title>
+<meta name="claude:search" content="منوی دیجیتال کافه اریک با دسته‌بندی قهوه گرم، قهوه سرد، نوشیدنی‌ها، دسر و صبحانه. طراحی شیک با تم قهوه‌ای و طلایی و یک QR کد برای اشتراک‌گذاری منو. شبیه منوی QR کافه‌ها و رستوران‌ها.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap">
+<style>
+:root{--bg:#f6efe6;--card:#fffaf3;--ink:#2b1d14;--mute:#7a6455;--gold:#b8863b;--line:#e3d3bf;--hero:#2b1d14;--heroink:#f6efe6;--qrbg:#fffaf3;--qrfg:#2b1d14;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17100b;--card:#221711;--ink:#f3e8da;--mute:#b39d88;--gold:#d9a757;--line:#3a2a1e;--hero:#0e0905;--heroink:#f3e8da;--qrbg:#f3e8da;--qrfg:#17100b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17100b;--card:#221711;--ink:#f3e8da;--mute:#b39d88;--gold:#d9a757;--line:#3a2a1e;--hero:#0e0905;--heroink:#f3e8da;--qrbg:#f3e8da;--qrfg:#17100b;color-scheme:dark}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.8}
+header{background:var(--hero);color:var(--heroink);text-align:center;padding:48px 20px 56px;border-radius:0 0 40px 40px}
+.logo{font-size:14px;letter-spacing:6px;color:var(--gold);font-weight:300}
+h1{margin:6px 0 4px;font-size:44px;font-weight:800}
+.sub{color:var(--gold);font-weight:300;margin:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:var(--gold)}
+.orn i{display:block;width:60px;height:1px;background:var(--gold);opacity:.6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:2px 16px;border-radius:99px;font-size:14px;background:var(--card)}
+nav a:active{background:var(--gold);color:#fff}
+main{max-width:720px;margin:0 auto;padding:8px 18px 24px}
+section{margin-top:28px}
+h2{font-size:24px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 span{font-size:26px}
+.note{color:var(--mute);font-size:13px;margin:0 0 10px}
+.item{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:600;font-size:16px}
+.item .d{display:block;color:var(--mute);font-size:13px;font-weight:300}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.price{color:var(--gold);font-weight:800;white-space:nowrap}
+.price small{font-weight:300;color:var(--mute);font-size:11px;margin-inline-start:3px}
+.tag{font-size:11px;background:var(--gold);color:#fff;border-radius:99px;padding:0 8px;margin-inline-start:6px;font-weight:400}
+.qr{margin:36px auto 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px;max-width:340px}
+#qr{display:inline-block;background:var(--qrbg);padding:14px;border-radius:18px;min-height:60px}
+#qr img,#qr canvas{display:block}
+.qr p{margin:12px 0 0;color:var(--mute);font-size:13px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:8px 20px 36px}
+@media print{nav{display:none}header{border-radius:0}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">E R I C</div>
+  <h1>کافه اریک</h1>
+  <p class="sub">قهوه خوب، لحظه‌های خوب</p>
+  <div class="orn"><i></i>☕<i></i></div>
+</header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer>قیمت‌ها به تومان است · ساعت کاری: ۹ صبح تا ۱۱ شب</footer>
+
+<script>
+var data=[
+{id:"hot",icon:"☕",t:"قهوه گرم",n:"با دانه‌های تازه‌برشته‌شده",i:[
+["اسپرسو","شات تک یا دبل، غلیظ و معطر","۹۵٬۰۰۰"],
+["آمریکانو","اسپرسو با آب داغ","۱۰۵٬۰۰۰"],
+["کاپوچینو","اسپرسو، شیر بخارداده و فوم کرمی","۱۳۵٬۰۰۰","محبوب"],
+["لاته","اسپرسو با شیر ابریشمی","۱۴۰٬۰۰۰"],
+["موکا","اسپرسو، شکلات تلخ و شیر","۱۵۵٬۰۰۰"],
+["ترک","قهوه سنتی روی آتش ملایم","۹۰٬۰۰۰"]]},
+{id:"cold",icon:"🧊",t:"قهوه سرد",n:"خنک و انرژی‌بخش",i:[
+["آیس آمریکانو","اسپرسو، آب و یخ","۱۱۵٬۰۰۰"],
+["آیس لاته","اسپرسو، شیر سرد و یخ","۱۵۰٬۰۰۰"],
+["کلد برو","۱۲ ساعت دم‌آوری سرد","۱۶۵٬۰۰۰","ویژه"],
+["فراپوچینو کارامل","قهوه یخ‌زده با سس کارامل","۱۸۵٬۰۰۰"]]},
+{id:"other",icon:"🍵",t:"نوشیدنی‌ها",n:"گرم و سرد، بدون قهوه",i:[
+["هات چاکلت","شکلات بلژیکی با خامه","۱۵۰٬۰۰۰"],
+["ماچا لاته","چای سبز ژاپنی و شیر","۱۶۰٬۰۰۰"],
+["چای ماسالا","چای ادویه‌دار با شیر","۱۲۵٬۰۰۰"],
+["لیموناد نعنا","تازه و خنک","۱۱۰٬۰۰۰"],
+["اسموتی توت‌فرنگی","توت‌فرنگی، موز و ماست","۱۷۵٬۰۰۰"]]},
+{id:"sweet",icon:"🍰",t:"کیک و دسر",n:"هر روز تازه پخته می‌شود",i:[
+["چیزکیک نیویورکی","با سس توت‌فرنگی","۱۹۵٬۰۰۰","محبوب"],
+["براونی گرم","با یک اسکوپ بستنی وانیلی","۱۸۵٬۰۰۰"],
+["تیرامیسو","اسپرسو، ماسکارپونه و کاکائو","۲۰۵٬۰۰۰"],
+["کروسان کره‌ای","تازه و پوک","۹۵٬۰۰۰"],
+["کوکی شکلاتی","دو عدد، نرم و مغزدار","۸۵٬۰۰۰"]]},
+{id:"food",icon:"🥪",t:"صبحانه و اسنک",n:"سبک و سیر‌کننده",i:[
+["املت اریک","تخم‌مرغ، گوجه، پنیر و ریحان","۲۳۰٬۰۰۰"],
+["ساندویچ مرغ پستو","نان باگت، مرغ گریل، پنیر","۲۶۰٬۰۰۰"],
+["تست آووکادو","نان سوردو، آووکادو و تخم‌مرغ","۲۸۰٬۰۰۰"],
+["پنکیک عسل و گردو","سه عدد با سس عسل","۲۲۰٬۰۰۰"]]}
+];
+var nav=document.getElementById("nav"),menu=document.getElementById("menu");
+data.forEach(function(c){
+  var a=document.createElement("a");a.href="#"+c.id;a.textContent=c.icon+" "+c.t;nav.appendChild(a);
+  var s=document.createElement("section");s.id=c.id;
+  var h='<h2><span>'+c.icon+'</span>'+c.t+'</h2><p class="note">'+c.n+'</p>';
+  c.i.forEach(function(x){
+    h+='<div class="item"><div><b>'+x[0]+(x[3]?'<span class="tag">'+x[3]+'</span>':'')+'</b><span class="d">'+x[1]+'</span></div><span class="dots"></span><span class="price">'+x[2]+'<small>تومان</small></span></div>';
+  });
+  s.innerHTML=h;menu.appendChild(s);
+});
+</script>
+</body>
+</html>
